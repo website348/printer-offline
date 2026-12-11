@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printer Offline — Independent Educational Publication &amp; Maintenance Tutorials</title>
+  <meta name="description" content="Printer Offline is an independent educational publication providing informative articles, maintenance tutorials, and connectivity documentation." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              slate: '#1E293B',
+              teal: '#0284C7',
+              tealDark: '#0369A1',
+              light: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-slide {
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    }
+    .nav-link-active {
+      color: #0284C7;
+      font-weight: 600;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .slide-progress-active {
+      animation: progressFill 5s linear forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- TOP EDUCATIONAL NOTICE BAR -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+      <p class="font-medium tracking-wide">
+        <span class="inline-block w-2 h-2 rounded-full bg-sky-400 mr-1.5 align-middle"></span>
+        Independent Educational Publication &bull; Informative Articles &amp; Maintenance Documentation Only
+      </p>
+      <p class="text-slate-400">Editorial Desk: <span class="text-slate-200">info@printeroffline.com</span></p>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="/" data-route="/" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-sky-600 transition-colors">
+            <!-- Generic Unbranded Vector Printer Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 block leading-none">Printer Offline</span>
+            <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase mt-1 block">Educational Knowledge Base</span>
+          </div>
+        </a>
+
+        <!-- Desktop Header Menu: Home, About, Disclaimer, Contact -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+          <a href="/" data-route="/" class="nav-item text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors py-2">Home</a>
+          <a href="/about" data-route="/about" class="nav-item text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors py-2">About</a>
+          <a href="/disclaimer" data-route="/disclaimer" class="nav-item text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors py-2">Disclaimer</a>
+          <a href="/contact" data-route="/contact" class="nav-item text-sm font-medium text-slate-600 hover:text-sky-600 transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="/" data-route="/" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="/about" data-route="/about" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">About</a>
+      <a href="/disclaimer" data-route="/disclaimer" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Disclaimer</a>
+      <a href="/contact" data-route="/contact" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Contact</a>
+    </div>
+  </header>
+
+  <!-- DYNAMIC VIEWPORT CONTAINER -->
+  <main id="app-root" class="flex-grow"></main>
+
+  <!-- ARTICLE READER MODAL (FOR READING FULL INFORMATIONAL ARTICLES) -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
+        <span id="modal-category" class="text-xs font-semibold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Documentation</span>
+        <button id="modal-close-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors" aria-label="Close Article">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-5 text-slate-700 leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-xs text-slate-500">Informational Reference &bull; Printer Offline Editorial Team</span>
+        <button id="modal-done-btn" type="button" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors">Close Article</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL FOOTER WITH MANDATORY DISCLAIMER & MENU -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Column 1: Publication Identity -->
+        <div class="space-y-4">
+          <a href="/" data-route="/" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+            </div>
+            <span class="font-display font-bold text-xl text-white">Printer Offline</span>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            An independent educational publication dedicated to clear system documentation, network connectivity articles, and routine maintenance tutorials.
+          </p>
+          <div class="text-xs text-slate-400 space-y-1 pt-1">
+            <p><strong class="text-slate-200">Publisher / Owner:</strong> Sunny Dabur</p>
+            <p><strong class="text-slate-200">Email:</strong> info@printeroffline.com</p>
+          </div>
+        </div>
+
+        <!-- Column 2: Editorial Navigation -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Publication Pages</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/" data-route="/" class="text-slate-400 hover:text-sky-400 transition-colors">Home</a></li>
+            <li><a href="/get" data-route="/get" class="text-slate-400 hover:text-sky-400 transition-colors">Get (Knowledge Hub)</a></li>
+            <li><a href="/about" data-route="/about" class="text-slate-400 hover:text-sky-400 transition-colors">About Publication</a></li>
+            <li><a href="/contact" data-route="/contact" class="text-slate-400 hover:text-sky-400 transition-colors">Contact Editorial Desk</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Mandatory Footer Legal & Policy Menu -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Policies &amp; Legal</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/privacy-policy" data-route="/privacy-policy" class="text-slate-400 hover:text-sky-400 transition-colors">Privacy &amp; Policy</a></li>
+            <li><a href="/refund-policy" data-route="/refund-policy" class="text-slate-400 hover:text-sky-400 transition-colors">Refund Policy</a></li>
+            <li><a href="/terms-and-conditions" data-route="/terms-and-conditions" class="text-slate-400 hover:text-sky-400 transition-colors">Term &amp; Conditions</a></li>
+            <li><a href="/disclaimer" data-route="/disclaimer" class="text-slate-400 hover:text-sky-400 transition-colors">Disclaimer</a></li>
+            <li><a href="/get" data-route="/get" class="text-slate-400 hover:text-sky-400 transition-colors">Get</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Registered Address -->
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Editorial Office</h3>
+          <address class="not-italic text-sm text-slate-400 leading-relaxed space-y-2">
+            <p class="text-slate-200 font-medium">Printer Offline (Attn: Sunny Dabur)</p>
+            <p>1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032</p>
+            <p class="pt-1">
+              <span class="text-slate-300">Direct Inquiry:</span><br />
+              <span class="text-sky-400">info@printeroffline.com</span>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <!-- MANDATORY FULL DISCLAIMER BLOCK IN FOOTER -->
+      <div class="my-8 p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-800">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">Official Editorial Disclaimer</h4>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Printers Offline is an independent educational publication providing informative articles, maintenance tutorials, and hardware reviews. We do not sell or process sales transactions for printer hardware or cartridges. As an independent company, we have no affiliation, partnership, or sponsorship with the original equipment manufacturers (OEMs) of these printers. All brand names, trademarks, and logos referenced herein are the sole property of their respective owners and are used strictly for identification and educational comparison purposes. Content on Printers Offline is not endorsed or sponsored by OEMs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 pt-2">
+        <p>&copy; <span id="current-year">2026</span> Printer Offline. Published by Sunny Dabur. All rights reserved.</p>
+        <p>Informational &amp; Educational Resource &bull; New Delhi, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set dynamic year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // 1. EDUCATIONAL KNOWLEDGE BASE DATA (STRICTLY INFORMATIONAL TERMINOLOGY)
+    // =========================================================================
+    const HERO_SLIDES = [
+      {
+        badge: "System Connectivity Documentation",
+        title: "Understanding Offline Printer Status & Network Queue States",
+        subtitle: "Explore in-depth educational articles explaining how Windows and macOS detect local network devices, why SNMP status polling triggers offline flags, and how IP addressing affects communication.",
+        ctaText: "Explore Documentation",
+        targetSection: "featured-articles",
+        diagramLabel: "NETWORK PORT & SPOOLER ARCHITECTURE",
+        stats: [
+          { label: "Article Depth", value: "Step-by-Step" },
+          { label: "OS Coverage", value: "Win 11 / macOS" },
+          { label: "Publication Type", value: "100% Educational" }
+        ]
+      },
+      {
+        badge: "Print Spooler & Wireless Tutorials",
+        title: "Step-by-Step Print Spooler & Wireless Connectivity Tutorials",
+        subtitle: "Learn how background spooler queues manage pending document packets, how DHCP lease expirations alter local subnet routing, and how to configure persistent static IP reservations.",
+        ctaText: "Read Tutorials",
+        targetSection: "diagnostic-checklist",
+        diagramLabel: "LOCAL SUBNET & DHCP RESERVATION FLOW",
+        stats: [
+          { label: "Protocol Focus", value: "IPP / TCP-IP" },
+          { label: "Format", value: "Self-Paced Flow" },
+          { label: "Access", value: "Open Knowledge" }
+        ]
+      },
+      {
+        badge: "Preventive Care & Manuals",
+        title: "Independent Maintenance Tutorials & Educational Printer Documentation",
+        subtitle: "Comprehensive preventive maintenance articles covering printhead nozzle preservation, paper feed roller friction care, sleep-mode power states, and driver architecture basics.",
+        ctaText: "Browse Articles",
+        targetSection: "maintenance-guides",
+        diagramLabel: "PREVENTIVE MAINTENANCE & CALIBRATION",
+        stats: [
+          { label: "Topics", value: "15+ Core Articles" },
+          { label: "Editorial Standard", value: "Unbiased & Neutral" },
+          { label: "Updated", value: "2026 Edition" }
+        ]
+      }
+    ];
+
+    const EDUCATIONAL_ARTICLES = [
+      {
+        id: "spooler-architecture",
+        category: "Operating System Architecture",
+        readTime: "6 Min Read",
+        title: "Why Operating Systems Display 'Printer Offline' While Powered On",
+        summary: "An architectural breakdown of bidirectional SNMP status queries, WSD (Web Services for Devices) timeouts, and why an active Wi-Fi LED does not always match the OS port monitor state.",
+        sections: [
+          {
+            heading: "1. Bidirectional Communication & SNMP Polling",
+            body: "Modern operating systems rely on Simple Network Management Protocol (SNMP) or Web Services for Devices (WSD) to verify whether a networked printing unit is ready to accept data packets. When a router refreshes its ARP table or experiences brief packet loss, the operating system port monitor may mark the device status as 'Offline' to prevent data corruption."
+          },
+          {
+            heading: "2. The Role of WSD Ports vs. Standard TCP/IP Ports",
+            body: "Automatic installation wizards frequently assign a WSD port identifier. While convenient during initial discovery, WSD endpoints can lose synchronization after router restarts or deep sleep cycles. Standard TCP/IP ports bound to a fixed local IPv4 address offer deterministic routing."
+          },
+          {
+            heading: "3. Inspecting Print Queue Pause Flags",
+            body: "Within the Windows Print Queue window or macOS CUPS web interface, users can observe whether 'Use Printer Offline' or 'Pause Printing' flags have been toggled automatically following an interrupted document transmission."
+          }
+        ]
+      },
+      {
+        id: "print-spooler-queue",
+        category: "System Queue Management",
+        readTime: "5 Min Read",
+        title: "Understanding the Print Spooler Service & Stuck Document Queues",
+        summary: "Learn how temporary .SPL and .SHD spool files are generated on your local drive, why malformed document headers stall the queue, and how clearing spool folders restores flow.",
+        sections: [
+          {
+            heading: "1. What Happens Inside the Spool Directory",
+            body: "Every time a user initiates a print command, the operating system renders the page into a Page Description Language (such as PCL or PostScript) and writes two files—a shadow file (.SHD) and a spool file (.SPL)—into the system spool directory."
+          },
+          {
+            heading: "2. Why Corrupted Spool Files Block Subsequent Jobs",
+            body: "The print queue operates strictly on a First-In, First-Out (FIFO) basis. If the top document in the queue encounters a formatting error or communication drop, every subsequent job remains queued behind it, often causing the system tray to report an unresponsive or offline state."
+          },
+          {
+            heading: "3. Educational Steps to Flush the Spool Buffer",
+            body: "In administrative documentation, flushing the queue involves temporarily halting the background Print Spooler service via the system Services console, removing orphaned files from C:\\Windows\\System32\\spool\\PRINTERS, and restarting the background service cleanly."
+          }
+        ]
+      },
+      {
+        id: "dhcp-static-ip",
+        category: "Local Network Configuration",
+        readTime: "7 Min Read",
+        title: "DHCP Lease Expirations & Static IP Configuration Explained",
+        summary: "Discover how home and office routers dynamically assign IPv4 addresses, why a 24-hour DHCP lease renewal breaks existing printer port bindings, and how to assign a static reservation.",
+        sections: [
+          {
+            heading: "1. Dynamic Host Configuration Protocol (DHCP) Behavior",
+            body: "By default, residential routers assign temporary IP addresses (for example, 192.168.1.42) from a dynamic pool. If a printing device enters deep power-saving mode overnight, the router may reassign that IP address to a smartphone or laptop."
+          },
+          {
+            heading: "2. Resulting Port Mismatch on Computers",
+            body: "When the computer attempts to transmit a document to the previously recorded IP address, no response arrives from the printer's MAC address, leading the operating system to immediately flag the unit as Offline."
+          },
+          {
+            heading: "3. Implementing DHCP Address Reservation",
+            body: "Network administration documentation recommends logging into the router's gateway portal and binding the printer's unique 12-character MAC address to a fixed IP address outside the dynamic assignment range."
+          }
+        ]
+      },
+      {
+        id: "usb-vs-wifi-direct",
+        category: "Connectivity Protocols",
+        readTime: "6 Min Read",
+        title: "Comparing USB 2.0, Infrastructure Wi-Fi, and Wi-Fi Direct Modes",
+        summary: "An objective comparison of physical wired links, dual-band 2.4GHz/5GHz router connections, and peer-to-peer Wi-Fi Direct signals for uninterrupted document transmission.",
+        sections: [
+          {
+            heading: "1. Direct USB Shielded Cabling",
+            body: "A direct USB Type-B connection eliminates wireless interference and subnet routing variables. However, cable lengths exceeding 3 meters without active repeaters can introduce signal attenuation and intermittent disconnections."
+          },
+          {
+            heading: "2. 2.4GHz vs. 5GHz Wireless Band Characteristics",
+            body: "Many wireless printing units operate exclusively on the 2.4GHz radio spectrum due to its superior wall penetration and range. When dual-band routers use a single unified SSID (band steering), devices can occasionally struggle during channel handoffs."
+          },
+          {
+            heading: "3. Peer-to-Peer Wi-Fi Direct Mode",
+            body: "Wi-Fi Direct creates a localized wireless access point directly within the printing unit itself, allowing laptops and mobile devices to send print jobs without passing traffic through an external internet router."
+          }
+        ]
+      },
+      {
+        id: "driver-pdl-basics",
+        category: "Software & Driver Fundamentals",
+        readTime: "8 Min Read",
+        title: "Understanding Universal Print Drivers, IPP Class Drivers & PCL/PostScript",
+        summary: "Learn the difference between manufacturer-specific driver packages, OS-native AirPrint/IPP Class drivers, and how outdated registry entries cause duplicate offline icons.",
+        sections: [
+          {
+            heading: "1. Native IPP (Internet Printing Protocol) Architecture",
+            body: "Modern Windows 11 and macOS releases feature built-in IPP Class Drivers capable of communicating with Mopria- and AirPrint-compatible devices without requiring third-party background utilities."
+          },
+          {
+            heading: "2. Duplicate Device Instances in Control Panel",
+            body: "Connecting a device first via USB and later via Wi-Fi commonly generates two distinct entries—such as 'Printer' and 'Printer (Copy 1)'. Selecting the inactive instance in an application's print dialog results in an immediate offline notification."
+          },
+          {
+            heading: "3. Clean Driver Package Removal",
+            body: "Using the built-in Print Management console (printmanagement.msc) or macOS Reset Printing System utility allows users to inspect installed driver packages and remove orphaned port configurations."
+          }
+        ]
+      },
+      {
+        id: "sleep-mode-power",
+        category: "Power Management & Firmware",
+        readTime: "5 Min Read",
+        title: "Deep Sleep Power States & Wake-on-LAN Network Behavior",
+        summary: "Why energy-saving deep sleep timers sometimes disable wireless radio wake responses, and how adjusting sleep intervals maintains network visibility.",
+        sections: [
+          {
+            heading: "1. Energy Star Auto-Off & Deep Sleep Timers",
+            body: "To conserve electricity, modern imaging units transition from Ready Mode to Light Sleep, and eventually to Deep Sleep after periods of inactivity ranging from 15 minutes to 4 hours."
+          },
+          {
+            heading: "2. Wireless Radio Power-Down Mechanics",
+            body: "In ultra-low-power states, certain wireless network interface cards reduce beacon listening intervals. If an incoming mDNS or Bonjour discovery packet is missed, the host computer assumes the device has been powered off."
+          },
+          {
+            heading: "3. Reviewing Embedded Web Server (EWS) Power Settings",
+            body: "Accessing the device's local Embedded Web Server via a web browser lets users inspect sleep timer durations and ensure 'Wake on Network Activity' remains enabled."
+          }
+        ]
+      }
+    ];
+
+    const DIAGNOSTIC_TABS = {
+      windows: {
+        label: "Windows 11 / 10 Reference",
+        subtitle: "Informational verification steps for Windows Print Spooler, port settings, and status flags.",
+        steps: [
+          {
+            step: "01",
+            title: "Verify Default Printer & Offline Flag Status",
+            desc: "Open Settings > Bluetooth & devices > Printers & scanners. Select your active printing entry, open the Print Queue window, click the 'Printer' menu at the top left, and ensure 'Use Printer Offline' and 'Pause Printing' are unchecked."
+          },
+          {
+            step: "02",
+            title: "Inspect Active Port Binding (WSD vs. TCP/IP)",
+            desc: "Navigate to Printer Properties > Ports tab. Check whether the selected port is a WSD port or a Standard TCP/IP port. Matching the port IP address with the device's current network configuration sheet prevents routing drops."
+          },
+          {
+            step: "03",
+            title: "Review Background Print Spooler Service State",
+            desc: "Press Win + R, type 'services.msc', and locate 'Print Spooler'. Confirm the Status reads 'Running' and Startup Type is set to 'Automatic'. Restarting the service clears transient memory locks."
+          },
+          {
+            step: "04",
+            title: "Disable SNMP Status Polling (Educational Port Test)",
+            desc: "Within Printer Properties > Ports > Configure Port, unchecking 'SNMP Status Enabled' prevents false offline alerts caused by strict firewall packet filtering on local networks."
+          }
+        ]
+      },
+      macos: {
+        label: "macOS & AirPrint Reference",
+        subtitle: "Educational documentation for macOS CUPS printing architecture, Bonjour discovery, and queue resets.",
+        steps: [
+          {
+            step: "01",
+            title: "Check macOS Printers & Scanners Status Indicator",
+            desc: "Open System Settings > Printers & Scanners. A green dot indicates idle readiness, while a yellow or red indicator signals a paused queue or unreachable mDNS/Bonjour network host."
+          },
+          {
+            step: "02",
+            title: "Verify Same-Subnet Wi-Fi Connection",
+            desc: "Confirm both the MacBook/iMac and the printing unit are connected to the identical local Wi-Fi SSID rather than an isolated 'Guest' network, which blocks peer-to-peer Bonjour packets."
+          },
+          {
+            step: "03",
+            title: "Inspect CUPS Local Web Interface",
+            desc: "macOS utilizes the Common UNIX Printing System (CUPS). Advanced users can review detailed job logs and connection URI strings (e.g., dnssd:// or ipp://) to verify destination addressing."
+          },
+          {
+            step: "04",
+            title: "Re-Add Queue Using AirPrint / IPP Protocol",
+            desc: "If an outdated driver profile causes stalled jobs, removing the entry with the '-' button and re-adding it via the '+' button using the built-in Secure AirPrint protocol refreshes the configuration."
+          }
+        ]
+      },
+      network: {
+        label: "Wi-Fi & Router Reference",
+        subtitle: "Network topology concepts for wireless signal stability, IP reservations, and router settings.",
+        steps: [
+          {
+            step: "01",
+            title: "Print a Network Configuration / Status Summary Page",
+            desc: "Using the device's front control panel menu, print a Network Configuration Report. Locate the assigned IPv4 Address, Subnet Mask, Default Gateway, and Signal Strength percentage."
+          },
+          {
+            step: "02",
+            title: "Verify ICMP Ping Reachability from Host Computer",
+            desc: "Open Command Prompt or Terminal and run 'ping [Printer_IP_Address]'. Consistent reply times under 20ms confirm physical layer connectivity across your router."
+          },
+          {
+            step: "03",
+            title: "Check Router AP Isolation & 2.4GHz Band Settings",
+            desc: "Ensure 'AP Isolation' or 'Client Isolation' is disabled in your wireless router settings, as this privacy feature intentionally prevents wireless devices from communicating with one another."
+          },
+          {
+            step: "04",
+            title: "Assign a Static DHCP IP Reservation",
+            desc: "Bind the printer's MAC address to a permanent IPv4 address inside your router's DHCP Reservation table so the address never changes after power outages."
+          }
+        ]
+      }
+    };
+
+    const MAINTENANCE_TUTORIALS = [
+      {
+        icon: "droplet",
+        tag: "Inkjet Care",
+        title: "Printhead Nozzle Hydration & Cleaning Cycles",
+        desc: "Understand how piezoelectric and thermal printheads prevent dried ink blockages, why running excessive deep-cleaning cycles wastes ink, and the importance of weekly nozzle check patterns."
+      },
+      {
+        icon: "layers",
+        tag: "Paper Handling",
+        title: "Feed Roller Friction & Media Storage Best Practices",
+        desc: "Learn how paper dust accumulation reduces rubber pickup roller traction, why high humidity causes multi-sheet feeds, and how to fan paper stacks properly before loading trays."
+      },
+      {
+        icon: "cpu",
+        tag: "Laser Imaging",
+        title: "Drum Unit Sensitivity & Fuser Temperature Cycles",
+        desc: "Educational overview of laser electrophotographic imaging: protecting photosensitive drums from direct sunlight and understanding warm-up cycles in high-volume environments."
+      },
+      {
+        icon: "shield",
+        tag: "Firmware & Security",
+        title: "Embedded Web Server Access & Network Hygiene",
+        desc: "How to review local network port protocols (disabling legacy Telnet/FTP ports while retaining IPP/HTTPS) to keep office and home printing nodes cleanly configured."
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: "Why does my computer say 'Printer Offline' even though the wireless light is solid blue?",
+        a: "A solid wireless indicator confirms the device is associated with your Wi-Fi router, but your computer's operating system communicates using a specific port binding (such as a WSD port or a specific IPv4 address). If the router assigned a new IP address via DHCP or if the Windows Print Spooler encountered an SNMP timeout, the computer marks the queue offline despite an active radio link."
+      },
+      {
+        q: "Is Printer Offline affiliated with any printer brand or manufacturer?",
+        a: "No. Printers Offline is a 100% independent educational publication owned by Sunny Dabur. We have no affiliation, partnership, authorization, or sponsorship from any original equipment manufacturer (OEM). All articles are written strictly for educational and informational purposes."
+      },
+      {
+        q: "Do you sell printer ink, toners, replacement parts, or paid plans?",
+        a: "No. We do not sell, distribute, or process financial transactions for any physical goods, cartridges, or commercial services. Every article, tutorial, and diagnostic handbook on this website is free to read as an informational resource."
+      },
+      {
+        q: "What is the difference between a WSD Port and a Standard TCP/IP Port?",
+        a: "WSD (Web Services for Devices) uses dynamic multicast discovery to locate devices automatically, which can break when routers reboot or devices enter deep sleep. A Standard TCP/IP Port points directly to a fixed IPv4 address, providing significantly higher stability on home and office networks."
+      },
+      {
+        q: "Why do print jobs remain stuck in the queue without producing an error message?",
+        a: "Print queues process tasks sequentially. When a document contains corrupted font metadata or loses connection mid-transfer, the spooler locks that file at position #1. Until the background spooler service is restarted and the temporary .SPL file is cleared, all newer documents wait indefinitely."
+      },
+      {
+        q: "How often should routine maintenance checks be performed on home or office printers?",
+        a: "Educational maintenance documentation recommends printing a brief color and black test pattern once every 7 to 10 days for inkjet models to keep micro-nozzles hydrated, and wiping paper pickup rollers with a lint-free distilled-water cloth every 3 to 6 months."
+      }
+    ];
+
+    // =========================================================================
+    // 2. PAGE TEMPLATES (HOME / GET, ABOUT, DISCLAIMER, CONTACT, LEGAL)
+    // =========================================================================
+
+    function renderHomeAndGetPage() {
+      return `
+        <!-- SECTION 1: AUTO-PLAYING 3-SLIDE HERO CAROUSEL -->
+        <section class="relative bg-slate-950 text-white overflow-hidden border-b border-slate-800" aria-label="Featured Educational Highlights">
+          <!-- Subtle Decorative Background Grid -->
+          <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 28px 28px;"></div>
+          <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
+            <div id="hero-slider-container" class="relative">
+              <!-- Slides injected dynamically -->
+              <div id="hero-slides-wrapper"></div>
+
+              <!-- Slider Controls & Progress Indicators -->
+              <div class="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <!-- 3 Slide Progress Indicators -->
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                  ${HERO_SLIDES.map((s, idx) => `
+                    <button type="button" data-slide-to="${idx}" class="hero-dot-btn group flex-1 sm:w-28 text-left focus:outline-none" aria-label="Go to slide ${idx + 1}">
+                      <div class="text-[11px] font-semibold text-slate-400 group-hover:text-white mb-1.5 truncate">0${idx + 1}. ${s.badge.split(' ')[0]}</div>
+                      <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div class="hero-dot-bar h-full bg-sky-400 rounded-full ${idx === 0 ? 'slide-progress-active' : 'w-0'}"></div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <!-- Prev / Next Navigation Arrows -->
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                  <button type="button" id="hero-prev-btn" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors" aria-label="Previous Slide">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button type="button" id="hero-next-btn" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors" aria-label="Next Slide">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: CORE KNOWLEDGE PILLARS STRIP -->
+        <section class="bg-white border-b border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="flex items-start gap-3.5 p-3 rounded-xl">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 font-bold">01</div>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Spooler &amp; Queue Docs</h2>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Detailed explanations of Windows &amp; macOS background print queues.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 p-3 rounded-xl">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 font-bold">02</div>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Network &amp; IP Articles</h2>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Educational breakdowns of DHCP leases, static IP reservations, and Wi-Fi bands.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 p-3 rounded-xl">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 font-bold">03</div>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Maintenance Tutorials</h2>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Preventive care articles for printhead nozzles, rollers, and sleep settings.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3.5 p-3 rounded-xl">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 font-bold">04</div>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">Independent Editorial</h2>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Strictly informational publication with zero commercial sales or OEM ties.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: FEATURED EDUCATIONAL ARTICLES & SYSTEM DOCUMENTATION -->
+        <section id="featured-articles" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Editorial Library</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Featured Informational Articles &amp; Tutorials</h2>
+              <p class="text-slate-600 mt-3 max-w-2xl text-base leading-relaxed">
+                Explore thoroughly researched articles covering why operating systems report offline printer statuses, how network ports behave, and how to maintain reliable document workflows.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-slate-500 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+              Showing 6 Core Reference Articles
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            ${EDUCATIONAL_ARTICLES.map(article => `
+              <article class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-sky-200 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full">${article.category}</span>
+                    <span class="text-xs text-slate-400 font-medium">${article.readTime}</span>
+                  </div>
+                  <h3 class="text-xl font-bold text-slate-900 leading-snug mb-3">${article.title}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-6">${article.summary}</p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-xs text-slate-400">Educational Documentation</span>
+                  <button type="button" data-open-article="${article.id}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors">
+                    <span>Read Full Article</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE DIAGNOSTIC KNOWLEDGE FLOW (SELF-HELP CHECKLIST) -->
+        <section id="diagnostic-checklist" class="bg-slate-900 text-white py-16 md:py-20 border-y border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Interactive Reference Walkthrough</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Step-by-Step Educational Diagnostic Checklist</h2>
+              <p class="text-slate-300 mt-3 text-base leading-relaxed">
+                Select your operating environment below to review standard system verification steps documented by our editorial team for resolving offline status indicators.
+              </p>
+            </div>
+
+            <!-- Interactive OS Tabs -->
+            <div class="flex flex-wrap gap-3 mt-8 mb-8" role="tablist">
+              <button type="button" data-diag-tab="windows" class="diag-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-sky-600 text-white shadow-sm transition-all">
+                Windows 11 / 10 Reference
+              </button>
+              <button type="button" data-diag-tab="macos" class="diag-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                macOS &amp; AirPrint Reference
+              </button>
+              <button type="button" data-diag-tab="network" class="diag-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                Wi-Fi &amp; Router Reference
+              </button>
+            </div>
+
+            <!-- Active Tab Content Container -->
+            <div id="diag-tab-content" class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6 sm:p-8">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: PREVENTIVE MAINTENANCE TUTORIALS & BEST PRACTICES -->
+        <section id="maintenance-guides" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Preventive Care</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Maintenance Tutorials &amp; Longevity Practices</h2>
+            <p class="text-slate-600 mt-3 text-base leading-relaxed">
+              Consistent preventive care prevents mechanical paper jams, nozzle clogging, and premature component wear. Explore our foundational care tutorials below.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+            ${MAINTENANCE_TUTORIALS.map((item, idx) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-7 flex items-start gap-5 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-sky-400 flex items-center justify-center shrink-0 font-display font-bold text-lg">
+                  0${idx + 1}
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-600">${item.tag}</span>
+                  <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">${item.title}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- SECTION 6: COMPREHENSIVE TECHNICAL GLOSSARY / COMPARISON TABLE -->
+        <section class="bg-white border-y border-slate-200 py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Quick Reference Matrix</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Common Offline Indicators &amp; Underlying System Causes</h2>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                A structured educational matrix mapping visible system status messages to their underlying network or operating system mechanisms.
+              </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+              <table class="w-full text-left border-collapse bg-white">
+                <thead>
+                  <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                    <th class="py-4 px-5 font-semibold">Observed System Message</th>
+                    <th class="py-4 px-5 font-semibold">Primary Technical Mechanism</th>
+                    <th class="py-4 px-5 font-semibold">Educational Documentation Focus</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-4 px-5 font-semibold text-slate-900">"Printer Offline" (Windows Queue)</td>
+                    <td class="py-4 px-5">SNMP status timeout or manual offline flag enabled</td>
+                    <td class="py-4 px-5">Queue menu flag inspection &amp; TCP/IP port verification</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-4 px-5 font-semibold text-slate-900">"Paused" / "Connecting to Printer" (macOS)</td>
+                    <td class="py-4 px-5">mDNS / Bonjour discovery drop or subnet mismatch</td>
+                    <td class="py-4 px-5">Same-SSID verification &amp; AirPrint/IPP queue refresh</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-4 px-5 font-semibold text-slate-900">"Error - Printing" (Stalled Document)</td>
+                    <td class="py-4 px-5">Corrupted .SPL spool file blocking FIFO queue</td>
+                    <td class="py-4 px-5">Print Spooler service restart &amp; spool folder cleanup</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-4 px-5 font-semibold text-slate-900">Unresponsive After Overnight Standby</td>
+                    <td class="py-4 px-5">DHCP lease expiration &amp; IPv4 address reassignment</td>
+                    <td class="py-4 px-5">Router DHCP static IP reservation using MAC address</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: FREQUENTLY ASKED EDUCATIONAL QUESTIONS (ACCORDION) -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div class="text-center mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Reader Questions</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Frequently Asked Informational Questions</h2>
+            <p class="text-slate-600 mt-2 text-base">Clear answers regarding system behavior, network protocols, and our independent editorial policy.</p>
+          </div>
+
+          <div class="space-y-4" id="faq-accordion">
+            ${FAQ_ITEMS.map((item, idx) => `
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <button type="button" data-faq-index="${idx}" class="faq-toggle-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors focus:outline-none">
+                  <span class="font-bold text-slate-900 text-base">${item.q}</span>
+                  <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div class="faq-answer px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 ${idx === 0 ? '' : 'hidden'}">
+                  ${item.a}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- SECTION 8: EDITORIAL INDEPENDENCE BANNER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
+            <div class="max-w-2xl">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">Independent Knowledge Resource</span>
+              <h2 class="text-2xl sm:text-3xl font-bold">Have an Educational Topic Suggestion for Our Editorial Team?</h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                Printer Offline is published independently by Sunny Dabur in New Delhi. Reach out to suggest new documentation topics or share feedback on our articles.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <a href="/contact" data-route="/contact" class="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition-colors shadow-sm">
+                Contact Editorial Desk
+              </a>
+              <a href="/disclaimer" data-route="/disclaimer" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-sm transition-colors">
+                Read Full Disclaimer
+              </a>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutPage() {
+      return `
+        <section class="bg-slate-950 text-white py-16 border-b border-slate-800">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">About the Publication</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold mt-3 leading-tight">Demystifying Printer Connectivity &amp; Maintenance Through Independent Education</h1>
+            <p class="text-slate-300 text-lg mt-4 max-w-3xl leading-relaxed">
+              Printer Offline is an independent educational publication dedicated to clear, structured documentation on print spooler behavior, local network configurations, and preventive care.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="md:col-span-2 space-y-5 text-slate-700 leading-relaxed">
+              <h2 class="text-2xl font-bold text-slate-900">Our Editorial Mission</h2>
+              <p>
+                Modern printing devices rely on a complex chain of operating system spoolers, wireless router protocols, DHCP IP leases, and bidirectional status queries. When any single link in that chain experiences a timeout, users are often met with an ambiguous <strong>"Printer Offline"</strong> status message without clear technical explanation.
+              </p>
+              <p>
+                Founded and owned by <strong>Sunny Dabur</strong>, Printer Offline was established to bridge that knowledge gap. We publish accessible, step-by-step informational articles and maintenance tutorials designed to help everyday readers understand how their devices communicate on Windows, macOS, and local Wi-Fi networks.
+              </p>
+              <h2 class="text-2xl font-bold text-slate-900 pt-4">100% Informational &amp; Non-Commercial Scope</h2>
+              <p>
+                Unlike commercial storefronts or vendor portals, Printer Offline operates strictly as an educational resource. We do not sell physical equipment, ink cartridges, replacement components, or paid subscriptions. Every article on our website is freely accessible so readers can learn at their own pace.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm h-fit space-y-4">
+              <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">Publication Profile</h3>
+              <div class="text-sm space-y-3 text-slate-600">
+                <div>
+                  <span class="block text-xs font-semibold uppercase text-slate-400">Publication Name</span>
+                  <span class="font-semibold text-slate-900">Printer Offline</span>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase text-slate-400">Founder &amp; Owner</span>
+                  <span class="font-semibold text-slate-900">Sunny Dabur</span>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase text-slate-400">Editorial Email</span>
+                  <span class="font-semibold text-sky-600">info@printeroffline.com</span>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase text-slate-400">Registered Location</span>
+                  <span class="text-slate-800">1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDisclaimerPage() {
+      return `
+        <section class="bg-slate-950 text-white py-14 border-b border-slate-800">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Editorial &amp; Legal Disclosure</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Official Disclaimer</h1>
+            <p class="text-slate-300 mt-3 text-base">Transparency notice regarding our independent educational scope, brand references, and non-commercial status.</p>
+          </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+          <!-- EXACT MANDATORY DISCLAIMER CALLOUT -->
+          <div class="bg-sky-50 border-l-4 border-sky-600 rounded-r-2xl p-6 sm:p-8 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-sky-900 mb-3">Primary Publication Disclaimer</h2>
+            <p class="text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+              Printers Offline is an independent educational publication providing informative articles, maintenance tutorials, and hardware reviews. We do not sell or process sales transactions for printer hardware or cartridges. As an independent company, we have no affiliation, partnership, or sponsorship with the original equipment manufacturers (OEMs) of these printers. All brand names, trademarks, and logos referenced herein are the sole property of their respective owners and are used strictly for identification and educational comparison purposes. Content on Printers Offline is not endorsed or sponsored by OEMs.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-700 leading-relaxed shadow-sm">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">1. Informational &amp; Educational Purpose Only</h3>
+              <p class="text-sm sm:text-base">
+                All documentation, network configuration articles, print spooler walkthroughs, and maintenance tutorials published on Printer Offline are intended solely for general educational and informational purposes. Readers apply system configuration changes on their personal devices at their own discretion.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">2. No Commercial Transactions</h3>
+              <p class="text-sm sm:text-base">
+                Printer Offline (owned by Sunny Dabur) does not operate an e-commerce store, does not accept payments, and does not process sales transactions of any kind. Any third-party technical specifications cited in our articles are provided strictly for comparative learning.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">3. Trademark &amp; Intellectual Property Attribution</h3>
+              <p class="text-sm sm:text-base">
+                Operating system names (such as Windows and macOS), network protocol standards (such as Wi-Fi, AirPrint, Mopria, TCP/IP, and SNMP), and any manufacturer names mentioned across educational comparisons remain the exclusive intellectual property of their respective trademark holders.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 text-xs text-slate-500">
+              Published by Sunny Dabur &bull; 1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032 &bull; info@printeroffline.com
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactPage() {
+      return `
+        <section class="bg-slate-950 text-white py-14 border-b border-slate-800">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Editorial Correspondence</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Contact Printer Offline</h1>
+            <p class="text-slate-300 mt-3 text-base max-w-2xl">
+              Have a question about an educational article or want to suggest a new documentation topic? Reach our editorial office directly.
+            </p>
+          </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- Left Contact Details Card -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-6 h-fit">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Publisher &amp; Office Details</h2>
+                <p class="text-xs text-slate-500 mt-1">Independent Educational Publication</p>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs font-semibold uppercase text-slate-400 block">Owner / Publisher</span>
+                    <span class="font-bold text-slate-900">Sunny Dabur</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs font-semibold uppercase text-slate-400 block">Official Email</span>
+                    <span class="font-semibold text-sky-600">info@printeroffline.com</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs font-semibold uppercase text-slate-400 block">Registered Address</span>
+                    <span class="text-slate-700 leading-relaxed">
+                      1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Inquiry Form -->
+            <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <h2 class="text-xl font-bold text-slate-900">Send an Editorial Message</h2>
+              <p class="text-sm text-slate-500 mt-1 mb-6">
+                Use this form to submit article feedback, documentation corrections, or educational topic requests.
+              </p>
+
+              <form id="editorial-contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="sender-name" class="block text-xs font-semibold uppercase text-slate-600 mb-1.5">Your Name</label>
+                    <input id="sender-name" type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600" />
+                  </div>
+                  <div>
+                    <label for="sender-email" class="block text-xs font-semibold uppercase text-slate-600 mb-1.5">Email Address</label>
+                    <input id="sender-email" type="email" required placeholder="reader@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inquiry-topic" class="block text-xs font-semibold uppercase text-slate-600 mb-1.5">Inquiry Category</label>
+                  <select id="inquiry-topic" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-sky-600">
+                    <option value="Article Feedback">Educational Article Feedback</option>
+                    <option value="Topic Suggestion">New Documentation Topic Suggestion</option>
+                    <option value="Editorial Correction">Technical Clarification / Correction</option>
+                    <option value="General Inquiry">General Publication Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block text-xs font-semibold uppercase text-slate-600 mb-1.5">Message</label>
+                  <textarea id="sender-message" rows="4" required placeholder="Share your editorial question or topic suggestion..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600"></textarea>
+                </div>
+
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-colors shadow-sm">
+                  Submit Editorial Inquiry
+                </button>
+              </form>
+
+              <div id="contact-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                <strong>Message Logged:</strong> Thank you for contacting the Printer Offline editorial desk. Your note has been recorded for review by Sunny Dabur's editorial team (info@printeroffline.com).
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrivacyPolicyPage() {
+      return `
+        <section class="bg-slate-950 text-white py-14 border-b border-slate-800">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Governance &amp; Data Practices</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Privacy &amp; Policy</h1>
+            <p class="text-slate-300 mt-2 text-sm">Effective Date: January 1, 2026 &bull; Publisher: Printer Offline (Sunny Dabur)</p>
+          </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed shadow-sm">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">1. Overview of Our Privacy Commitment</h2>
+              <p class="text-sm sm:text-base">
+                Printer Offline ("we," "our," or "the Publication"), owned by Sunny Dabur and operating from 1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032, respects reader privacy. Because our website functions strictly as an open educational publication, visitors can read all articles and tutorials without creating user accounts or submitting personal identification.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">2. Information Voluntarily Provided</h2>
+              <p class="text-sm sm:text-base">
+                When you voluntarily send an editorial inquiry via our Contact page or email <strong>info@printeroffline.com</strong>, we receive your name, email address, and message content solely for the purpose of responding to your editorial feedback or topic suggestion. We never rent, trade, or distribute reader email addresses to third parties.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">3. Zero Financial or Payment Data Collection</h2>
+              <p class="text-sm sm:text-base">
+                Printer Offline does not conduct e-commerce transactions and never requests credit card numbers, banking credentials, or billing information.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">4. Standard Technical Logs &amp; Browser Storage</h2>
+              <p class="text-sm sm:text-base">
+                Standard web server logs may temporarily record non-identifying browser metadata (such as viewport size, browser type, and requested documentation paths) to maintain page stability and responsive performance across mobile and desktop devices.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">5. Contact Regarding Privacy</h2>
+              <p class="text-sm sm:text-base">
+                For any questions concerning this Privacy &amp; Policy document, please write to <strong>info@printeroffline.com</strong> or address correspondence to Sunny Dabur at 1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRefundPolicyPage() {
+      return `
+        <section class="bg-slate-950 text-white py-14 border-b border-slate-800">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Non-Commercial Publication Notice</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Refund Policy</h1>
+            <p class="text-slate-300 mt-2 text-sm">Publisher: Printer Offline (Sunny Dabur) &bull; Delhi-110032</p>
+          </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed shadow-sm">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h2 class="text-lg font-bold text-slate-900 mb-1">Zero Financial Transactions Policy</h2>
+              <p class="text-sm sm:text-base text-slate-700">
+                Printer Offline is strictly a free, open-access educational and informational publication. We do not sell physical items, printer supplies, software licenses, or paid memberships, and we do not collect or process any financial payments from readers.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">1. Applicability of Refunds</h3>
+              <p class="text-sm sm:text-base">
+                Because zero monetary charges, fees, or sales transactions occur on Printer Offline, no financial payments are ever collected, and therefore no refunds, chargebacks, or billing adjustments apply to any content accessed on this domain.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">2. Reporting Unauthorized Impersonation</h3>
+              <p class="text-sm sm:text-base">
+                If you ever encounter an external website or third party falsely claiming to collect payments on behalf of Printer Offline or Sunny Dabur, please notify our editorial office immediately at <strong>info@printeroffline.com</strong> so we can issue a public notice.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 text-xs text-slate-500">
+              Registered Office: 1/6290, GALI NO-3, EAST ROHTASH NAGAR, Shahdara, North East Delhi, Delhi-110032
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTermsPage() {
+      return `
+        <section class="bg-slate-950 text-white py-14 border-b border-slate-800">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Editorial Standards</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Term &amp; Conditions</h1>
+            <p class="text-slate-300 mt-2 text-sm">Last Updated: 2026 &bull; Printer Offline</p>
+          </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed shadow-sm">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">1. Acceptance of Informational Terms</h2>
+              <p class="text-sm sm:text-base">
+                By accessing and reading Printer Offline, you acknowledge that this platform is an independent educational publication owned by Sunny Dabur. All articles, system walkthroughs, and maintenance tutorials are provided strictly for personal educational reference.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">2. Intellectual Property of Original Content</h2>
+              <p class="text-sm sm:text-base">
+                The original editorial text, educational diagrams, diagnostic checklists, and structural layout published on Printer Offline are the intellectual property of Sunny Dabur. Readers may quote brief excerpts for non-commercial educational reference provided clear attribution to Printer Offline is included.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">3. Accuracy &amp; System Variations</h2>
+              <p class="text-sm sm:text-base">
+                Operating system interfaces (Windows, macOS, Linux) and router firmware menus evolve periodically across software updates. While our editorial team strives to keep documentation accurate and clear, menu labels may vary slightly depending on your specific OS build.
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">4. Governing Jurisdiction</h2>
+              <p class="text-sm sm:text-base">
+                These Term &amp; Conditions are governed by the applicable laws of India, with primary editorial operations located in North East Delhi, Delhi-110032.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 3. CLEAN HISTORY API ROUTER (ZERO '#' IN URLS)
+    // =========================================================================
+    const ROUTES = {
+      '/': { title: 'Printer Offline — Independent Educational Publication & Tutorials', render: renderHomeAndGetPage },
+      '/get': { title: 'Get — Printer Offline Educational Publication', render: renderHomeAndGetPage },
+      '/about': { title: 'About — Printer Offline Independent Publication', render: renderAboutPage },
+      '/disclaimer': { title: 'Disclaimer — Printer Offline', render: renderDisclaimerPage },
+      '/contact': { title: 'Contact — Printer Offline Editorial Desk', render: renderContactPage },
+      '/privacy-policy': { title: 'Privacy & Policy — Printer Offline', render: renderPrivacyPolicyPage },
+      '/refund-policy': { title: 'Refund Policy — Printer Offline', render: renderRefundPolicyPage },
+      '/terms-and-conditions': { title: 'Term & Conditions — Printer Offline', render: renderTermsPage }
+    };
+
+    let currentSlideIndex = 0;
+    let slideIntervalId = null;
+
+    function normalizePath(pathname) {
+      if (!pathname || pathname === '/index.html') return '/';
+      const clean = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+      return ROUTES[clean] ? clean : '/';
+    }
+
+    function updateActiveNavLinks(activePath) {
+      document.querySelectorAll('.nav-item').forEach(link => {
+        const route = link.getAttribute('data-route');
+        if (route === '/get') return;
+        if (route === activePath || (activePath === '/get' && route === '/')) {
+          link.classList.add('nav-link-active');
+        } else {
+          link.classList.remove('nav-link-active');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach(link => {
+        const route = link.getAttribute('data-route');
+        if (route === '/get') return;
+        if (route === activePath || (activePath === '/get' && route === '/')) {
+          link.classList.add('bg-sky-50', 'text-sky-700', 'font-semibold');
+        } else {
+          link.classList.remove('bg-sky-50', 'text-sky-700', 'font-semibold');
+        }
+      });
+    }
+
+    function navigateTo(path, pushHistory = true) {
+      const targetPath = normalizePath(path);
+      const routeConfig = ROUTES[targetPath];
+
+      if (pushHistory && window.location.pathname !== targetPath) {
+        try {
+          window.history.pushState({ path: targetPath }, '', targetPath);
+        } catch (err) {
+          // Graceful fallback in restricted sandbox environments
+        }
+      }
+
+      document.title = routeConfig.title;
+      const appRoot = document.getElementById('app-root');
+      appRoot.innerHTML = routeConfig.render();
+      updateActiveNavLinks(targetPath);
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('menu-icon-open').classList.remove('hidden');
+        document.getElementById('menu-icon-close').classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Initialize interactive modules specific to the rendered page
+      if (targetPath === '/' || targetPath === '/get') {
+        initHeroSlider();
+        initDiagnosticTabs('windows');
+        initFaqAccordion();
+        initArticleModalTriggers();
+      } else if (targetPath === '/contact') {
+        initContactForm();
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE HERO AUTO-SLIDER (3 SLIDES)
+    // =========================================================================
+    function renderSlideContent(index) {
+      const slide = HERO_SLIDES[index];
+      const wrapper = document.getElementById('hero-slides-wrapper');
+      if (!wrapper) return;
+
+      wrapper.innerHTML = `
+        <div class="hero-slide grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span>${slide.badge}</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
+              ${slide.title}
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              ${slide.subtitle}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="button" data-scroll-target="${slide.targetSection}" class="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-950/50 transition-all inline-flex items-center gap-2">
+                <span>${slide.ctaText}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </button>
+              <a href="/about" data-route="/about" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition-colors">
+                About Our Publication
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Clean Technical Vector Illustration Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-5">
+                <span class="text-[11px] font-bold tracking-widest text-sky-400 uppercase">${slide.diagramLabel}</span>
+                <span class="text-xs text-slate-500 font-mono">DOC-0${index + 1}</span>
+              </div>
+
+              <!-- Unbranded Architectural Diagram SVG -->
+              <div class="bg-slate-950 rounded-xl p-5 border border-slate-800/80 mb-5">
+                <svg class="w-full h-36 text-sky-400" viewBox="0 0 360 130" fill="none">
+                  <!-- Workstation Node -->
+                  <rect x="14" y="28" width="84" height="58" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+                  <line x1="36" y1="98" x2="76" y2="98" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                  <text x="56" y="61" text-anchor="middle" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif" font-weight="600">OS Spooler</text>
+
+                  <!-- Connection Path 1 -->
+                  <line x1="98" y1="57" x2="142" y2="57" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4"/>
+                  <circle cx="120" cy="57" r="4" fill="#38BDF8"/>
+
+                  <!-- Router / Subnet Node -->
+                  <rect x="142" y="33" width="76" height="48" rx="10" fill="#0F172A" stroke="#94A3B8" stroke-width="1.6"/>
+                  <text x="180" y="61" text-anchor="middle" fill="#CBD5E1" font-size="11" font-family="Inter, sans-serif" font-weight="600">IP / Wi-Fi</text>
+
+                  <!-- Connection Path 2 -->
+                  <line x1="218" y1="57" x2="262" y2="57" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4"/>
+                  <circle cx="240" cy="57" r="4" fill="#38BDF8"/>
+
+                  <!-- Generic Unbranded Printer Unit -->
+                  <rect x="262" y="28" width="84" height="58" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+                  <rect x="282" y="18" width="44" height="10" rx="2" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+                  <rect x="282" y="86" width="44" height="14" rx="2" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+                  <text x="304" y="61" text-anchor="middle" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif" font-weight="600">Print Unit</text>
+                </svg>
+              </div>
+
+              <!-- Slide Metrics -->
+              <div class="grid grid-cols-3 gap-3">
+                ${slide.stats.map(st => `
+                  <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block">${st.label}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white mt-0.5 block">${st.value}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Update progress bar visuals
+      document.querySelectorAll('.hero-dot-bar').forEach((bar, idx) => {
+        bar.classList.remove('slide-progress-active');
+        bar.style.width = idx < index ? '100%' : '0%';
+        if (idx === index) {
+          void bar.offsetWidth; // trigger reflow for smooth restart
+          bar.classList.add('slide-progress-active');
+        }
+      });
+
+      // Attach smooth section scroll buttons inside slide
+      wrapper.querySelectorAll('[data-scroll-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-scroll-target'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function startSlideAutoPlay() {
+      if (slideIntervalId) clearInterval(slideIntervalId);
+      slideIntervalId = setInterval(() => {
+        currentSlideIndex = (currentSlideIndex + 1) % HERO_SLIDES.length;
+        renderSlideContent(currentSlideIndex);
+      }, 5000);
+    }
+
+    function initHeroSlider() {
+      currentSlideIndex = 0;
+      renderSlideContent(0);
+      startSlideAutoPlay();
+
+      const prevBtn = document.getElementById('hero-prev-btn');
+      const nextBtn = document.getElementById('hero-next-btn');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          currentSlideIndex = (currentSlideIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+          renderSlideContent(currentSlideIndex);
+          startSlideAutoPlay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          currentSlideIndex = (currentSlideIndex + 1) % HERO_SLIDES.length;
+          renderSlideContent(currentSlideIndex);
+          startSlideAutoPlay();
+        });
+      }
+
+      document.querySelectorAll('.hero-dot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSlideIndex = parseInt(btn.getAttribute('data-slide-to'), 10);
+          renderSlideContent(currentSlideIndex);
+          startSlideAutoPlay();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. DIAGNOSTIC TABS, FAQ ACCORDION, MODAL & CONTACT FORM
+    // =========================================================================
+    function initDiagnosticTabs(activeKey) {
+      const container = document.getElementById('diag-tab-content');
+      if (!container) return;
+
+      const data = DIAGNOSTIC_TABS[activeKey];
+      container.innerHTML = `
+        <div class="mb-6 pb-4 border-b border-slate-700/80">
+          <h3 class="text-xl font-bold text-white">${data.label}</h3>
+          <p class="text-sm text-slate-300 mt-1">${data.subtitle}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${data.steps.map(s => `
+            <div class="bg-slate-900/90 border border-slate-700/70 rounded-xl p-5">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-mono text-xs font-bold">STEP ${s.step}</span>
+                <h4 class="font-bold text-white text-base">${s.title}</h4>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">${s.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('.diag-tab-btn').forEach(btn => {
+        const key = btn.getAttribute('data-diag-tab');
+        if (key === activeKey) {
+          btn.className = 'diag-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-sky-600 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'diag-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+        }
+        btn.onclick = () => initDiagnosticTabs(key);
+      });
+    }
+
+    function initFaqAccordion() {
+      document.querySelectorAll('.faq-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const parent = btn.parentElement;
+          const answer = parent.querySelector('.faq-answer');
+          const chevron = btn.querySelector('.faq-chevron');
+          const isHidden = answer.classList.contains('hidden');
+
+          answer.classList.toggle('hidden', !isHidden);
+          chevron.classList.toggle('rotate-180', isHidden);
+        });
+      });
+    }
+
+    function initArticleModalTriggers() {
+      const modal = document.getElementById('article-modal');
+      const modalBody = document.getElementById('modal-body');
+      const modalCategory = document.getElementById('modal-category');
+
+      document.querySelectorAll('[data-open-article]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const articleId = btn.getAttribute('data-open-article');
+          const article = EDUCATIONAL_ARTICLES.find(a => a.id === articleId);
+          if (!article) return;
+
+          modalCategory.textContent = `${article.category} • ${article.readTime}`;
+          modalBody.innerHTML = `
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">${article.title}</h2>
+            <p class="text-base text-slate-600 font-medium border-l-4 border-sky-600 pl-4 py-1 bg-sky-50/50 rounded-r-lg">${article.summary}</p>
+            <div class="space-y-5 pt-2">
+              ${article.sections.map(sec => `
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-1.5">${sec.heading}</h3>
+                  <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${sec.body}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+    }
+
+    function initContactForm() {
+      const form = document.getElementById('editorial-contact-form');
+      const confirmation = document.getElementById('contact-confirmation');
+      if (!form) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        confirmation.classList.remove('hidden');
+        form.reset();
+      });
+    }
+
+    // =========================================================================
+    // 6. GLOBAL EVENT LISTENERS (LINKS, POPSTATE, MODAL CLOSE, MOBILE MENU)
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      const routeLink = e.target.closest('[data-route]');
+      if (routeLink) {
+        e.preventDefault();
+        const targetRoute = routeLink.getAttribute('data-route');
+        navigateTo(targetRoute, true);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      navigateTo(window.location.pathname, false);
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const isHidden = mobileMenu.classList.contains('hidden');
+
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    // Modal Close Controls
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeArticleModal);
+    document.getElementById('article-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'article-modal') closeArticleModal();
+    });
+
+    // Initial Route Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo(window.location.pathname, false);
+    });
+  </script>
+</body>
+</html>
